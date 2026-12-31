@@ -26,8 +26,6 @@ h1{font-family:'Lalezar',cursive;font-weight:400;font-size:clamp(20px,2.8vw,32px
 .btn.primary{background:linear-gradient(180deg,#fff3b0,var(--gold) 55%,var(--gold2));box-shadow:0 4px 0 #b4650a}
 .btn.danger:hover{background:#ffe1e1}
 main{width:min(920px,92vw);margin:26px auto 0;display:flex;flex-direction:column;gap:22px}
-.intro{background:rgba(255,255,255,.8);border-radius:18px;padding:16px 20px;line-height:1.9;font-weight:500;box-shadow:0 4px 14px rgba(58,36,16,.1)}
-.intro b{color:#b45309}
 .q{background:var(--paper);border-radius:22px;padding:18px 20px 22px;
   box-shadow:0 0 0 3px #fff,0 0 0 6px #e9c37a,0 14px 30px rgba(90,50,0,.18);display:flex;flex-direction:column;gap:14px}
 .q.bad{box-shadow:0 0 0 3px #fff,0 0 0 6px #f87171,0 14px 30px rgba(90,50,0,.18)}
@@ -74,19 +72,13 @@ textarea{resize:vertical;min-height:52px;line-height:1.6}
     <span class="saved" id="saved">✓ يُحفظ تلقائيًا</span>
     <a class="btn primary" href="index.html">▶ جرّبي اللعبة</a>
     <button class="btn" id="linkBtn">🔗 نسخ رابط اللعبة</button>
-    <button class="btn" id="dlBtn">⬇ تنزيل ملف الأسئلة</button>
-    <label class="btn" style="cursor:pointer">⬆ فتح ملف أسئلة<input type="file" id="fileIn" accept=".json,application/json" hidden></label>
+    <button class="btn" id="dlBtn">⬇ تنزيل الأسئلة</button>
+    <label class="btn" style="cursor:pointer">⬆ فتح ملف<input type="file" id="fileIn" accept=".json,application/json" hidden></label>
     <button class="btn danger" id="resetBtn">↺ الأسئلة الأصلية</button>
   </div>
 </header>
 
 <main>
-  <div class="intro">
-    اختاري <b>نوع السؤال</b>، ثم اكتبي نصه وخياراته الثلاثة، واضغطي <b>«هذه الإجابة الصحيحة»</b> تحت الخيار الصحيح.
-    اكتبي <b>؟</b> مكان الفراغ في المسألة أو النمط. الأرقام تتحول تلقائيًا إلى أرقام عربية، والتعديلات تُحفظ على هذا الجهاز مباشرة.
-    <b>المجموعة</b> تظهر في شاشة البداية لتختار الطالبة قسمًا من الأسئلة.
-    لمشاركة أسئلتك مع الطالبات استخدمي <b>«نسخ رابط اللعبة»</b>، أو احفظيها كملف بزر <b>«تنزيل ملف الأسئلة»</b>.
-  </div>
   <div id="list" style="display:contents"></div>
   <button class="btn primary add" id="addBtn">＋ إضافة سؤال جديد</button>
 </main>
@@ -144,12 +136,10 @@ function render() {
     const issues = problems(q);
     let extra = '';
     if (q.type === 'text') {
-      extra = `<div><label class="lbl">المسألة أو النمط (اختياري)</label>
-        <input type="text" data-f="expr" value="${esc(q.expr)}" placeholder="مثال: ١٢ ، ؟ ، ١٤">
-        <div class="hint">تُقرأ من اليمين لليسار. ${Voice.t('افصلي')} بين الأعداد بمسافة، ${Voice.t('واكتبي')} ؟ مكان كل فراغ (لكل فراغ خياراته)، و | لبدء سطر جديد. يمكنك كتابة 12 , ? , 14 وتتحول تلقائيًا.</div></div>`;
+      extra = `<div><input type="text" data-f="expr" value="${esc(q.expr)}" aria-label="المسألة أو النمط" placeholder="المسألة أو النمط (اختياري)، مثال: ١٢ ، ؟ ، ١٤">
+</div>`;
     } else if (q.type === 'place') {
-      extra = `<div><label class="lbl">العدد</label><input type="text" data-f="num" value="${esc(q.num)}" placeholder="مثال: ١٦" style="max-width:200px">
-        <div class="hint">يظهر في اللعبة هكذا: العدد = … آحاد + … عشرات. ${Voice.t('الطالبة تملأ')} الفراغ الأول ثم الثاني.</div></div>`;
+      extra = `<div><label class="lbl">العدد</label><input type="text" data-f="num" value="${esc(q.num)}" placeholder="مثال: ١٦" style="max-width:200px"></div>`;
     } else if (q.type === 'digit') {
       extra = `<div class="grid2">
         <div><label class="lbl">العدد</label><input type="text" data-f="num" value="${esc(q.num)}" placeholder="مثال: ١٦"></div>
@@ -160,22 +150,21 @@ function render() {
       extra = `<div class="grid2">
         <div><label class="lbl">العدد الأيمن</label><input type="text" data-f="a" value="${esc(q.a)}"></div>
         <div><label class="lbl">العدد الأيسر</label><input type="text" data-f="b" value="${esc(q.b)}"></div>
-      </div><div class="hint">تظهر الإشارة بين العددين كما في الكتاب: الفتحة جهة العدد الأكبر.</div>`;
+      </div>`;
     } else if (q.type === 'estimate') {
       extra = `<div><label class="lbl">الصورة</label>
           <div class="pills">${KIND_NAMES.map(([k, t]) => `<button data-kind="${k}" class="${q.kind === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
-        <div><label class="lbl">الكلام تحت الصورة المرجعية</label><input type="text" data-f="ref" value="${esc(q.ref)}" placeholder="مثال: ١٠ أقلام" style="max-width:320px"></div>
-        <div class="hint">الصور من عرض ${Voice.t('المعلمة')}: صورة «؟» التي ${Voice.t('تقدّرها الطالبة')}، وبجانبها الصورة المرجعية.</div>`;
+        <div><label class="lbl">الكلام تحت الصورة المرجعية</label><input type="text" data-f="ref" value="${esc(q.ref)}" placeholder="مثال: ١٠ أقلام" style="max-width:320px"></div>`;
     } else if (q.type === 'shapes') {
       extra = `<div><label class="lbl">الشكل</label>
           <div class="pills">${SHAPE_NAMES.map(([k, t]) => `<button data-shape="${k}" class="${q.shape === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
-        <div><label class="lbl">أعداد الأشكال في النمط (من اليمين لليسار)</label>
+        <div><label class="lbl">أعداد الأشكال</label>
         <div class="nums">${q.counts.map((n, k) => `<input type="text" data-f="c${k}" value="${esc(n)}">`).join('')}
           ${q.counts.length < 6 ? `<button class="icon" data-act="addcount" title="إضافة مجموعة">＋</button>` : ''}
           ${q.counts.length > 2 ? `<button class="icon" data-act="delcount" title="حذف آخر مجموعة">－</button>` : ''}</div>
-        <div class="hint">${Voice.t('اكتبي')} ؟ مكان المجموعة الناقصة. تُرسم بخط متقطع، وتكتمل عندما ${Voice.t('تختار الطالبة')} الإجابة الصحيحة.</div></div>`;
+        <div class="hint">؟ مكان المجموعة الناقصة</div></div>`;
     } else {
-      extra = `<div><label class="lbl">الأعداد (بأي ترتيب، تُخلط تلقائيًا في اللعبة)</label>
+      extra = `<div><label class="lbl">الأعداد</label>
         <div class="nums">${q.nums.map((n, k) => `<input type="text" data-f="n${k}" value="${esc(n)}">`).join('')}
           ${q.nums.length < 6 ? `<button class="icon" data-act="addnum" title="إضافة عدد">＋</button>` : ''}
           ${q.nums.length > 2 ? `<button class="icon" data-act="delnum" title="حذف آخر عدد">－</button>` : ''}</div></div>
@@ -183,11 +172,11 @@ function render() {
           <button data-dir="asc" class="${q.dir === 'asc' ? 'on' : ''}">تصاعدي (من الأصغر)</button>
           <button data-dir="desc" class="${q.dir === 'desc' ? 'on' : ''}">تنازلي (من الأكبر)</button></div></div>`;
     }
-    const optSet = (list, right, f, pick, label) => `<div><label class="lbl">${label}</label>
+    const optSet = (list, right, f, pick, label) => `<div>${label === 'الخيارات' ? '' : `<label class="lbl">${label}</label>`}
       <div class="opts">${list.map((o, k) => `
         <div class="opt ${right === k ? 'right' : ''}" style="--c:${OPT_COLORS[k]}">
           ${q.type === 'compare' ? `<div class="symbox">${esc(o)}</div>` : `<input type="text" data-f="${f}${k}" value="${esc(o)}" placeholder="الخيار ${ar(k + 1)}">`}
-          <button class="pick" data-${pick}="${k}">${right === k ? '✓ الإجابة الصحيحة' : 'هذه الإجابة الصحيحة'}</button>
+          <button class="pick" title="الإجابة الصحيحة" aria-label="الإجابة الصحيحة" data-${pick}="${k}">${right === k ? '✓ صحيحة' : '○'}</button>
         </div>`).join('')}</div></div>`;
     const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
     const setLabel = k => q.type === 'place' ? `خيارات الفراغ ${ORD[k]} (${k ? 'العشرات' : 'الآحاد'})`
@@ -204,11 +193,11 @@ function render() {
         <button class="icon" data-act="dup" title="نسخ السؤال">⧉</button>
         <button class="icon del" data-act="del" title="حذف السؤال" ${Q.length === 1 ? 'disabled' : ''}>🗑</button>
       </div>
-      <div><label class="lbl">نوع السؤال</label>
+      <div>
         <div class="pills">${TYPES.map(([k, t]) => `<button data-type="${k}" class="${q.type === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
       <div class="grid2">
-        <div><label class="lbl">نص السؤال</label><textarea data-f="text" rows="2" placeholder="${Voice.t('اكتبي')} السؤال هنا…">${esc(q.text)}</textarea></div>
-        <div><label class="lbl">المجموعة (اختياري)</label><input type="text" data-f="group" value="${esc(q.group)}" placeholder="مثال: الأنماط"></div>
+        <div><textarea data-f="text" rows="2" aria-label="نص السؤال" placeholder="السؤال">${esc(q.text)}</textarea></div>
+        <div><input type="text" data-f="group" aria-label="المجموعة" title="المجموعة" value="${esc(q.group)}" placeholder="المجموعة (اختياري)"></div>
       </div>
       ${extra}
       ${opts}

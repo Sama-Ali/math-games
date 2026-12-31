@@ -27,8 +27,6 @@ h1{font-family:'Lalezar',cursive;font-weight:400;font-size:clamp(20px,2.8vw,32px
 .btn.primary{color:#fff;background:linear-gradient(180deg,#9be86a,#4cbf3a 50%,#2f9a2c);box-shadow:0 4px 0 #1e6b1e}
 .btn.danger:hover{background:#ffe1e4}
 main{width:min(980px,92vw);margin:26px auto 0;display:flex;flex-direction:column;gap:22px}
-.intro{background:#fff;border-radius:18px;padding:16px 20px;line-height:1.8;font-weight:500;box-shadow:0 3px 0 rgba(40,90,30,.12)}
-.intro b{color:#2b8a2e}
 .q{background:#fffef8;border-radius:22px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px;
   box-shadow:0 0 0 2px #b8e394,0 10px 24px rgba(30,80,20,.12)}
 .q.bad{box-shadow:0 0 0 2.5px #ff7d8c,0 10px 24px rgba(30,80,20,.12)}
@@ -93,19 +91,13 @@ textarea{resize:vertical;min-height:54px;line-height:1.6}
     <span class="saved" id="saved">✓ يُحفظ تلقائيًا</span>
     <a class="btn primary" href="index.html">▶ جرّبي اللعبة</a>
     <button class="btn" id="linkBtn">🔗 نسخ رابط اللعبة</button>
-    <button class="btn" id="dlBtn">⬇ تنزيل ملف الأسئلة</button>
-    <label class="btn" style="cursor:pointer">⬆ فتح ملف أسئلة<input type="file" id="fileIn" accept=".json,application/json" hidden></label>
+    <button class="btn" id="dlBtn">⬇ تنزيل الأسئلة</button>
+    <label class="btn" style="cursor:pointer">⬆ فتح ملف<input type="file" id="fileIn" accept=".json,application/json" hidden></label>
     <button class="btn danger" id="resetBtn">↺ الأسئلة الأصلية</button>
   </div>
 </header>
 
 <main>
-  <div class="intro">
-    كل سؤال = <b>درجة</b> في سلّم الشجرة يصعدها الأرنب. اكتبي نص السؤال، واختاري <b>رسمًا</b> إن أردتِ (جدول إشارات، تمثيل بالصور، تمثيل بالأعمدة، أو كيس/درج/صندوق)،
-    ثم اكتبي الخيارات (من خيارين إلى أربعة) واضغطي <b>«هذه الإجابة الصحيحة»</b> تحت الخيار الصحيح. الخيار الأول يظهر في اليمين.
-    الأرقام تتحول تلقائيًا إلى أرقام عربية، والتعديلات تُحفظ على هذا الجهاز مباشرة.
-    لمشاركة أسئلتكِ مع الطالبات استخدمي <b>«نسخ رابط اللعبة»</b>، أو احفظيها ملفًّا لدرس آخر بزر <b>«تنزيل ملف الأسئلة»</b>.
-  </div>
   <div id="list" style="display:contents"></div>
   <button class="btn primary add" id="addBtn">＋ إضافة سؤال جديد</button>
 </main>
@@ -187,7 +179,6 @@ function visualForm(v) {
         </div>`).join('')}
         ${v.rows.length < 6 ? '<button class="addrow" data-act="addrow">＋ صف آخر</button>' : ''}
       </div>
-      <div class="hint">العدد: ${v.type === 'tally' ? 'عدد الإشارات' : v.type === 'picto' ? 'عدد الصور' : v.type === 'bar' ? 'طول العمود' : 'كم قطعة'}.</div>
     </div>`;
 }
 
@@ -197,7 +188,7 @@ function render() {
     const vt = q.visual ? q.visual.type : 'none';
     return `<section class="q ${issues.length ? 'bad' : ''}" data-i="${i}">
       <div class="qhead">
-        <div class="num"><span class="ap">${ar(i + 1)}</span> السؤال ${ar(i + 1)}</div>
+        <div class="num" aria-label="السؤال ${ar(i + 1)}"><span class="ap">${ar(i + 1)}</span></div>
         ${issues.length ? `<span class="warn">⚠ ${issues.join(' · ')}</span>` : ''}
         <span class="sp"></span>
         <button class="icon" data-act="up" title="نقل للأعلى" ${i === 0 ? 'disabled' : ''}>▲</button>
@@ -205,7 +196,7 @@ function render() {
         <button class="icon" data-act="dup" title="نسخ السؤال">⧉</button>
         <button class="icon del" data-act="del" title="حذف السؤال" ${Q.length === 1 ? 'disabled' : ''}>🗑</button>
       </div>
-      <div><label class="lbl">نص السؤال</label><textarea data-f="text" rows="2" placeholder="مثال: عدد ${Voice.t('الطالبات')} ${Voice.t('اللاتي')} ${Voice.t('يفضّلن')} كرة السلة:">${esc(q.text)}</textarea></div>
+      <div><textarea data-f="text" rows="2" aria-label="نص السؤال" placeholder="السؤال">${esc(q.text)}</textarea></div>
       <div class="vbox ${q.visual ? '' : 'none'}">
         <div class="vform">
           <div><label class="lbl">الرسم</label><select data-v="type">${Object.entries(VTYPES).map(([k, t]) => `<option value="${k}" ${vt === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
@@ -213,13 +204,13 @@ function render() {
         </div>
         ${q.visual ? `<div class="prev"><span class="pt">معاينة</span><div class="pv">${TQ.visualHTML(q.visual)}</div></div>` : ''}
       </div>
-      <div><label class="lbl">الخيارات</label>
+      <div>
         <div class="opts">${q.options.map((o, k) => `
           <div class="opt ${q.answer === k ? 'right' : ''}" style="--c:${OPT_COLORS[k]}">
             ${q.options.length > 2 ? `<button class="x" data-rm="${k}" title="حذف الخيار">✕</button>` : ''}
             <input type="text" data-f="o${k}" value="${esc(o)}" placeholder="الخيار ${ar(k + 1)}">
             ${TQ.optionIcon(q.visual, o) ? `<div class="oic" title="يظهر في اللعبة صورةً لأنه يطابق اسمًا في الرسم">${TQ.iconHTML(TQ.optionIcon(q.visual, o))}<small>يظهر كصورة</small></div>` : ''}
-            <button class="pick" data-pick="${k}">${q.answer === k ? '✓ الإجابة الصحيحة' : 'هذه الإجابة الصحيحة'}</button>
+            <button class="pick" title="الإجابة الصحيحة" aria-label="الإجابة الصحيحة" data-pick="${k}">${q.answer === k ? '✓ صحيحة' : '○'}</button>
           </div>`).join('')}
           ${q.options.length < 4 ? '<button class="addopt" data-act="addopt">＋ خيار آخر</button>' : ''}
         </div></div>

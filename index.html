@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ألعاب الرياضيات</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ألعاب الرياضيات">
+<meta property="og:description" content="سبع ألعاب رياضيات للصف، بأسئلة قابلة للتعديل.">
+<meta property="og:image" content="https://math-games-hazel.vercel.app/shared/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="سبع ألعاب رياضيات للصف، مع إمكانية تعديل الأسئلة ومشاركتها برابط.">
 <link rel="icon" type="image/svg+xml" href="shared/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +52,7 @@ h2{font:400 27px/1.25 'Lalezar',cursive}
 .wide{grid-column:span 2}
 .help{margin-top:32px;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 .help div{flex:1 1 480px}
+.help .links{flex:0 1 auto;display:flex;flex-wrap:wrap;gap:10px}.links .btn.play{flex:none}.btn[hidden]{display:none}
 .help p{font-weight:500;max-width:70ch}
 @media (max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.wrap{padding:28px 16px 40px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}
@@ -70,7 +78,10 @@ h2{font:400 27px/1.25 'Lalezar',cursive}
 <section class="help">
   <div><h2>للمعلمين والمعلمات</h2>
   <p>كل لعبة لها صفحة لتعديل أسئلتها. بعد التعديل، زر «نسخ رابط اللعبة» يعطي رابطًا فيه الأسئلة الجديدة لإرساله إلى الصف. لا حاجة إلى حساب أو تسجيل دخول، والتعديلات تُحفظ على هذا الجهاز.</p></div>
-  <button class="btn" id="copy">نسخ رابط الألعاب</button>
+  <div class="links">
+    <a class="btn play" id="feedback" target="_blank" rel="noopener" hidden>شاركنا رأيك</a>
+    <button class="btn" id="copy">نسخ رابط الألعاب</button>
+  </div>
 </section>
 </main>
 </div>
@@ -104,6 +115,10 @@ document.querySelectorAll('[name=voice]').forEach(r => {
     document.querySelectorAll('[data-fixed]').forEach(s => (s.textContent = s.dataset.fixed));
   };
 });
+// رابط نموذج الرأي (مثل Google Forms). الزر مخفي ما دام الرابط فارغًا
+const FEEDBACK_URL = '';
+const fb = document.getElementById('feedback');
+if (FEEDBACK_URL) { fb.href = FEEDBACK_URL; fb.hidden = false; }
 document.getElementById('copy').onclick = async e => {
   const b = e.currentTarget, url = location.href.split('#')[0] + '#' + Voice.linkPart();
   try { await navigator.clipboard.writeText(url); b.textContent = 'تم نسخ الرابط'; setTimeout(() => (b.textContent = 'نسخ رابط الألعاب'), 1800); }

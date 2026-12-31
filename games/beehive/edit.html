@@ -26,8 +26,6 @@ h1{font-family:'Lalezar',cursive;font-weight:400;font-size:clamp(20px,2.8vw,32px
 .btn.primary{background:linear-gradient(180deg,#fff3b0,#ffcd3c 50%,var(--honey2));box-shadow:0 4px 0 #b35a00}
 .btn.danger:hover{background:#ffe1e4}
 main{width:min(900px,92vw);margin:26px auto 0;display:flex;flex-direction:column;gap:22px}
-.intro{background:#fff;border-radius:18px;padding:16px 20px;line-height:1.8;font-weight:500;box-shadow:0 3px 0 rgba(122,74,18,.12)}
-.intro b{color:#c25e00}
 .q{background:#fffdf6;border-radius:22px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px;
   box-shadow:0 0 0 2px #ffd36b,0 10px 24px rgba(120,70,0,.12)}
 .q.bad{box-shadow:0 0 0 2.5px #ff7d8c,0 10px 24px rgba(120,70,0,.12)}
@@ -73,18 +71,13 @@ textarea{resize:vertical;min-height:54px;line-height:1.6}
     <span class="saved" id="saved">✓ يُحفظ تلقائيًا</span>
     <a class="btn primary" href="index.html">▶ جرّبي اللعبة</a>
     <button class="btn" id="linkBtn">🔗 نسخ رابط اللعبة</button>
-    <button class="btn" id="dlBtn">⬇ تنزيل ملف الأسئلة</button>
-    <label class="btn" style="cursor:pointer">⬆ فتح ملف أسئلة<input type="file" id="fileIn" accept=".json,application/json" hidden></label>
+    <button class="btn" id="dlBtn">⬇ تنزيل الأسئلة</button>
+    <label class="btn" style="cursor:pointer">⬆ فتح ملف<input type="file" id="fileIn" accept=".json,application/json" hidden></label>
     <button class="btn danger" id="resetBtn">↺ الأسئلة الأصلية</button>
   </div>
 </header>
 
 <main>
-  <div class="intro">
-    كل سؤال = <b>خلية</b> في قرص العسل. اكتبي نص السؤال والمسألة، ثم الخيارات (من خيارين إلى أربعة)، واضغطي <b>«هذه الإجابة الصحيحة»</b> تحت الخيار الصحيح.
-    الخيار الأول يظهر في اليمين. الأرقام تتحول تلقائيًا إلى أرقام عربية، والتعديلات تُحفظ على هذا الجهاز مباشرة.
-    لمشاركة أسئلتكِ مع الطالبات استخدمي <b>«نسخ رابط اللعبة»</b>، أو احفظيها ملفًّا لدرس آخر بزر <b>«تنزيل ملف الأسئلة»</b>.
-  </div>
   <div id="list" style="display:contents"></div>
   <button class="btn primary add" id="addBtn">＋ إضافة سؤال جديد</button>
 </main>
@@ -126,7 +119,7 @@ function render() {
     const issues = problems(q);
     return `<section class="q ${issues.length ? 'bad' : ''}" data-i="${i}">
       <div class="qhead">
-        <div class="num"><span class="hx">${ar(i + 1)}</span> السؤال ${ar(i + 1)}</div>
+        <div class="num" aria-label="السؤال ${ar(i + 1)}"><span class="hx">${ar(i + 1)}</span></div>
         ${issues.length ? `<span class="warn">⚠ ${issues.join(' · ')}</span>` : ''}
         <span class="sp"></span>
         <button class="icon" data-act="up" title="نقل للأعلى" ${i === 0 ? 'disabled' : ''}>▲</button>
@@ -134,16 +127,15 @@ function render() {
         <button class="icon" data-act="dup" title="نسخ السؤال">⧉</button>
         <button class="icon del" data-act="del" title="حذف السؤال" ${Q.length === 1 ? 'disabled' : ''}>🗑</button>
       </div>
-      <div><label class="lbl">نص السؤال</label><textarea data-f="text" rows="2" placeholder="مثال: ${Voice.t('أوجدي')} ناتج الجمع:">${esc(q.text)}</textarea></div>
-      <div><label class="lbl">المسألة (اختياري)</label>
-        <input type="text" data-f="expr" value="${esc(q.expr)}" placeholder="مثال: ٦ + ٥ = ؟">
-        <div class="hint">تُقرأ من اليمين لليسار. ${Voice.t('اكتبي')} ؟ مكان العدد المطلوب. ${Voice.t('يمكنكِ')} كتابة 6 + 5 = ? وتتحول تلقائيًا.</div></div>
-      <div><label class="lbl">الخيارات</label>
+      <div><textarea data-f="text" rows="2" aria-label="نص السؤال" placeholder="السؤال">${esc(q.text)}</textarea></div>
+      <div><input type="text" data-f="expr" value="${esc(q.expr)}" aria-label="المسألة" placeholder="المسألة (اختياري)، مثال: ٦ + ٥ = ؟">
+</div>
+      <div>
         <div class="opts">${q.options.map((o, k) => `
           <div class="opt ${q.answer === k ? 'right' : ''}" style="--c:${OPT_COLORS[k]}">
             ${q.options.length > 2 ? `<button class="x" data-rm="${k}" title="حذف الخيار">✕</button>` : ''}
             <input type="text" data-f="o${k}" value="${esc(o)}" placeholder="الخيار ${ar(k + 1)}">
-            <button class="pick" data-pick="${k}">${q.answer === k ? '✓ الإجابة الصحيحة' : 'هذه الإجابة الصحيحة'}</button>
+            <button class="pick" title="الإجابة الصحيحة" aria-label="الإجابة الصحيحة" data-pick="${k}">${q.answer === k ? '✓ صحيحة' : '○'}</button>
           </div>`).join('')}
           ${q.options.length < 4 ? '<button class="addopt" data-act="addopt">＋ خيار آخر</button>' : ''}
         </div></div>
