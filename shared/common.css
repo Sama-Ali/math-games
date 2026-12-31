@@ -1,0 +1,8 @@
+/* زر العودة إلى صفحة كل الألعاب، مشترك بين جميع الصفحات */
+a.home{flex:none;display:inline-flex;align-items:center;gap:.45em;text-decoration:none;white-space:nowrap;
+  background:#fff;color:#2b2350;border-radius:99px;padding:.5em 1em;font:800 clamp(14px,2.2vh,20px)/1.2 'Tajawal',sans-serif;
+  text-shadow:none;box-shadow:0 3px 12px rgba(20,20,60,.2)}
+a.home svg{width:1.25em;height:1.25em;display:block}
+a.home:hover{transform:translateY(-1px)}
+a.home:focus-visible{outline:3px solid #ffb300;outline-offset:3px}
+@media (max-width:640px){a.home{padding:.55em .7em}a.home span{display:none}}
