@@ -4,7 +4,7 @@
 
 Students pick a game by topic from the home page. Teachers can change the questions of every game without code and share them by link.
 
-**▶ Play it:** https://math-games-hazel.vercel.app/
+**▶ Play it:** https://playwithmaths.vercel.app/
 
 ## Games 🎮
 
