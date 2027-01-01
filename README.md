@@ -11,12 +11,12 @@ Students pick a game by topic from the home page. Teachers can change the questi
 | Game | Topic | Folder |
 | --- | --- | --- |
 | كنز القيمة المنزلية | Place value and patterns | `games/place-value` |
-| لعبة جمع عددين | Addition | `games/balloons` |
+| قنص المنطاد | Addition | `games/balloons` |
 | خلية النحل | Addition properties | `games/beehive` |
 | اجمعي العسل | Subtraction and fact families | `games/honey` |
 | مترو الرياض | Two-digit subtraction | `games/metro` |
 | شجرة الأصدقاء | Data displays and probability | `games/friends-tree` |
-| لعبة المتاهة | Mixed review | `games/maze` |
+| المتاهة | Mixed review | `games/maze` |
 
 ## Features💡
 

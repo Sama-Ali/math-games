@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تعديل الأسئلة — لعبة جمع عددين</title>
+<title>تعديل الأسئلة — قنص المنطاد</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@ textarea{resize:vertical;min-height:54px;line-height:1.6}
 </head>
 <body>
 <header>
-  <div class="brand"><a class="home" href="../../index.html" title="كل الألعاب" aria-label="كل الألعاب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h4.5v-5h3v5H18v-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل الألعاب</span></a><h1>تعديل أسئلة لعبة جمع عددين</h1></div>
+  <div class="brand"><a class="home" href="../../index.html" title="كل الألعاب" aria-label="كل الألعاب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h4.5v-5h3v5H18v-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل الألعاب</span></a><h1>تعديل أسئلة قنص المنطاد</h1></div>
   <div class="tools">
     <span class="saved" id="saved">✓ يُحفظ تلقائيًا</span>
     <a class="btn primary" href="index.html">▶ جرّبي اللعبة</a>
@@ -187,7 +187,7 @@ $('linkBtn').onclick = async () => {
 $('dlBtn').onclick = () => {
   const blob = new Blob([JSON.stringify(Q, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'أسئلة-جمع-عددين.json'; a.click();
+  a.href = URL.createObjectURL(blob); a.download = 'أسئلة-قنص-المنطاد.json'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 $('fileIn').onchange = async e => {

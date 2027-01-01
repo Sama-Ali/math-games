@@ -1,4 +1,4 @@
-/* أسئلة لعبة جمع عددين — مشتركة بين اللعبة وصفحة التعديل */
+/* أسئلة قنص المنطاد — مشتركة بين اللعبة وصفحة التعديل */
 (function () {
   const KEY = 'mathGames.balloonAdditionQuestions';
   const N_OPTIONS = 4;

@@ -90,12 +90,12 @@ h2{font:400 27px/1.25 'Lalezar',cursive}
 // لإضافة لعبة جديدة: ضعوا مجلدها داخل games ثم أضيفوا سطرًا هنا
 const GAMES = [
   { dir: 'place-value',  name: 'كنز القيمة المنزلية', topic: 'القيمة المنزلية والأنماط',  icon: 'chest.svg',   color: '#8fdcf0' },
-  { dir: 'balloons',     name: 'لعبة جمع عددين',      topic: 'الجمع',                     icon: 'favicon.svg', color: '#bfe3ff' },
+  { dir: 'balloons',     name: 'قنص المنطاد',      topic: 'الجمع',                     icon: 'favicon.svg', color: '#bfe3ff' },
   { dir: 'beehive',      name: 'خلية النحل',          topic: 'خصائص الجمع',               icon: 'favicon.svg', color: '#d9f0b4' },
   { dir: 'honey',        name: 'اجمعي العسل',         topic: 'الطرح وحقائقه',             icon: 'favicon.svg', color: '#ffe08a' },
   { dir: 'metro',        name: 'مترو الرياض',         topic: 'طرح الأعداد من رقمين',      icon: 'favicon.svg', color: '#b9f2e0' },
   { dir: 'friends-tree', name: 'شجرة الأصدقاء',       topic: 'البيانات والاحتمال',        icon: 'favicon.svg', color: '#ffd3c2' },
-  { dir: 'maze',         name: 'لعبة المتاهة',        topic: 'مراجعة شاملة لكل المواضيع', icon: 'favicon.svg', color: '#ffc9dc', wide: true },
+  { dir: 'maze',         name: 'المتاهة',        topic: 'مراجعة شاملة لكل المواضيع', icon: 'favicon.svg', color: '#ffc9dc', wide: true },
 ];
 document.getElementById('grid').innerHTML = GAMES.map(g => `
   <li class="card ${g.wide ? 'wide' : ''}">
