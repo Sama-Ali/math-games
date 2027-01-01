@@ -1,6 +1,6 @@
 # Math Games 🧮
 
-**ألعاب الرياضيات** — seven educational Arabic math games in one site, ready for any teacher to use.
+**ألعاب تعليمية** — seven educational Arabic math games in one site, ready for any teacher to use.
 
 Students pick a game by topic from the home page. Teachers can change the questions of every game without code and share them by link.
 
